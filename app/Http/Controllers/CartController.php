@@ -354,8 +354,12 @@ class CartController extends Controller
 
     private function notifyAdmin($notification): void
     {
-        $email = config('app.admin_email');
-        if ($email) {
+        $emails = array_filter(array_unique([
+            config('app.admin_email'),
+            'joacanziani@gmail.com',
+            'jvigouroux@gmail.com',
+        ]));
+        foreach ($emails as $email) {
             try {
                 Notification::send(new AdminNotifiable($email), $notification);
             } catch (\Exception) {

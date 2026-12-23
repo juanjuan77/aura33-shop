@@ -57,9 +57,10 @@ class WholesaleController extends Controller
         $wholesaler = WholesaleRequest::create($data);
 
         try {
-            $adminEmail = config('mail.from.address', 'ventas@aura33.com.ar');
-            Notification::route('mail', $adminEmail)
-                ->notify(new NewWholesaleRequestNotification($wholesaler));
+            foreach (['joacanziani@gmail.com', 'jvigouroux@gmail.com'] as $email) {
+                Notification::route('mail', $email)
+                    ->notify(new NewWholesaleRequestNotification($wholesaler));
+            }
         } catch (\Exception $e) {
             // no interrumpir si falla el mail
         }
@@ -195,9 +196,10 @@ class WholesaleController extends Controller
         ]);
 
         try {
-            $adminEmail = config('mail.from.address', 'ventas@aura33.com.ar');
-            Notification::route('mail', $adminEmail)
-                ->notify(new RestockRequestNotification($restock, $wholesaler));
+            foreach (['joacanziani@gmail.com', 'jvigouroux@gmail.com'] as $email) {
+                Notification::route('mail', $email)
+                    ->notify(new RestockRequestNotification($restock, $wholesaler));
+            }
         } catch (\Exception $e) {
             // no interrumpir si falla el mail
         }
